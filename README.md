@@ -1,61 +1,84 @@
+<div align="center">
+
 # DAMAR · Fatsa
 
-**A mining and logistics strategy game set on Türkiye’s Black Sea coast.**  
-**Karadeniz kıyısında geçen bir madencilik ve lojistik strateji oyunu.**
+**Mining, trade & logistics simulation**  
+**Madencilik, ticaret ve lojistik simülasyonu**
 
-[Play DAMAR / Oyunu oyna](https://damar-fatsa.refreshingcape9.chatgpt.site/?v=33.2) · [English](#english) · [Türkçe](#türkçe) · **v33.2**
+[**Play DAMAR · Oyunu oyna**](https://damar-fatsa.refreshingcape9.chatgpt.site/?v=33.2)   •   [English](#english)   •   [Türkçe](#türkçe)   •   [Developer guide · Geliştirici rehberi](#development)
 
-![Fatsa on the Black Sea coast / Karadeniz kıyısında Fatsa](dist/fatsa.png)
+</div>
+
+![Fatsa on Türkiye’s Black Sea coast • Karadeniz kıyısında Fatsa](dist/fatsa.png)
 
 ## English
 
-Your first shipment of bentonite is ready in Fatsa, Ordu. A buyer offers a good price, but freight costs are climbing and a rival has just entered the market. Do you lock in a contract, pay a subcontractor for a reliable delivery, or risk a breakdown with your own truck?
+**DAMAR** is a browser-based business simulation set in Fatsa, a coastal town in Ordu, Türkiye. Players manage a bentonite mining company, taking responsibility for production, packaging, sales and delivery. The challenge is to expand into new markets while keeping enough cash on hand to fund the next production cycle.
 
-In DAMAR, you run the business from the quarry to the customer. A profitable sale today can change tomorrow’s prices. The game interface is in Turkish.
+A buyer’s offer is only part of the calculation. Freight, packaging and competition determine how much a shipment actually earns. Repeated sales to the same city can depress local prices, so yesterday’s most profitable route may be a poor choice today.
 
-| Decision | What changes |
-| --- | --- |
-| Read the morning paper | Weather, labour shortages and export demand affect costs and prices. |
-| Plan production | Weigh the cost of premium packaging against what each city will pay. |
-| Pick a market | Trade across Türkiye’s 81 provinces and plan international deliveries by truck, rail and ferry. |
-| Watch your rivals | Compete for contracts and react when another company undercuts you. |
-| Close the day | Review cash flow, your most profitable route and your position among competitors. |
+### How the market works
 
-### Run locally
+The morning newspaper reports events that change the game’s economy. Two examples from **v33.2** illustrate how the same production plan can lead to different decisions.
 
-Clone the repository and start a static server with Python 3. No build step is required.
+| In-game headline | Market effect | Decision |
+| --- | --- | --- |
+| Zigana Pass closes | Domestic freight rises by 30% for destinations at or east of 39°E. | Compare the margin on an eastern delivery with a lower offer closer to home. |
+| A large order arrives from Germany | Export prices at Ünye and delivery offers for Germany rise by 20%. | Compare selling at the port with arranging international delivery. |
 
-```sh
-git clone https://github.com/gorkemberke/DAMAR.git
-cd DAMAR
-python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
-```
+### Running the company
 
-Open [the local game](http://127.0.0.1:8000/). Progress stays in your browser. Use **Kayıt kodu** to back up your game or move it to another browser. The hosted and local versions have separate saves.
+- **Production** — Allocate shifts, expand plant capacity and decide which markets justify premium packaging.
+- **Sales** — Compare fixed-price contracts with spot offers across Türkiye’s 81 provinces. Rival companies compete for tenders and can undercut local prices.
+- **Logistics** — Choose between your own fleet and subcontractors. Follow international shipments on the map across road, rail and ferry connections.
+- **Finance** — Review daily cash flow, the most profitable route and your competitive ranking. Track net cash and company value separately as the business grows.
 
-**Controls** · Ü opens production · S opens shipping · Enter previews the daily report.
-
-### Economy simulation
-
-With Python 3 and Node.js 18+ on your PATH, run `python3 denge.py --gun 60 --paket 4500`. The script uses the game engine to compare 12 strategies over up to 60 days. It selects the best immediate domestic margin and reports when each strategy reaches ₺500,000 in net cash and ₺1 million in company value. These are separate measures. The simulation does not guarantee a long-term optimum.
+**Interface language** · Turkish. The [live game](https://damar-fatsa.refreshingcape9.chatgpt.site/?v=33.2) runs in a browser without installation.
 
 ## Türkçe
 
-Fatsa’daki ocaktan ilk bentonit sevkiyatın hazır. Alıcı iyi fiyat veriyor ama navlun yükseliyor ve rakibin aynı şehre girdi. Fiyatı sözleşmeyle sabitler misin? Teslimatı taşerona mı bırakırsın, yoksa arıza riskini göze alıp kendi TIR’ını mı gönderirsin?
+**DAMAR**, Ordu’nun Fatsa ilçesinde geçen, tarayıcı tabanlı bir işletme simülasyonudur. Oyuncu bir bentonit işletmesinin üretim, ambalajlama, satış ve sevkiyat kararlarını yönetir. Amaç, yeni pazarlara açılırken bir sonraki üretim döngüsünü finanse edecek nakdi korumaktır.
 
-DAMAR’da ocaktan müşteriye kadar tüm işi sen yönetiyorsun. Bugün kâr ettiğin bir satış, yarın aynı şehirde alacağın fiyatı değiştirebilir. Oyunun dili Türkçedir.
+Bir sevkiyatın kazancını alıcının teklifi kadar navlun, ambalaj maliyeti ve rekabet de belirler. Aynı şehre art arda yapılan satışlar yerel fiyatları düşürebilir. Bu nedenle dün en yüksek kârı sağlayan rota bugün cazibesini kaybedebilir.
 
-| Karar | Oyuna etkisi |
-| --- | --- |
-| Sabah gazetesini oku | Hava koşulları, işçi sıkıntısı ve ihracat talebi maliyetlere ve fiyatlara yansır. |
-| Üretimi planla | Premium ambalajın ek maliyetini şehirlerin ödeyeceği fiyatla karşılaştır. |
-| Pazarını seç | 81 ilde satış yap, yurt dışı sevkiyatlarında TIR, tren ve vapur aktarmalarını planla. |
-| Rakiplerini izle | İhalelerde yarış, rakiplerin fiyat kırdığında satış planını değiştir. |
-| Günü kapat | Nakit akışını, en kârlı rotanı ve rakipler arasındaki sıranı gör. |
+### Piyasa nasıl işliyor?
 
-### Bilgisayarında çalıştır
+Sabah gazetesindeki haberler oyun içindeki fiyatları ve maliyetleri değiştirir. **V33.2** sürümünden iki örnek, üretim planı aynı kalsa bile satış kararının nasıl değişebileceğini gösteriyor.
 
-Python 3 kuruluysa aşağıdaki komutları çalıştırıp [oyunu tarayıcıda aç](http://127.0.0.1:8000/). Derleme gerekmez.
+| Oyun içi manşet | Piyasaya etkisi | İşletmenin kararı |
+| --- | --- | --- |
+| Zigana Geçidi kapandı | 39° doğu boylamı ve doğusundaki yurt içi varış noktalarında navlun %30 artar. | Doğu rotasının kârını daha düşük fiyat veren yakın bir alıcının teklifiyle karşılaştırmak. |
+| Almanya’dan büyük sipariş | Ünye Limanı’ndaki ihracat fiyatı ve Almanya teslim teklifleri %20 artar. | Limanda satış ile ürünü Almanya’ya kadar taşımanın getirisini karşılaştırmak. |
+
+### İşletme yönetimi
+
+- **Üretim** — Vardiyaları planlayın, tesis kapasitesini artırın ve hangi pazarlarda premium ambalajın maliyetini karşıladığını değerlendirin.
+- **Satış** — Türkiye’nin 81 ilindeki serbest piyasa tekliflerini sabit fiyatlı sözleşmelerle karşılaştırın. Rakip şirketlerin ihalelerdeki tekliflerini ve yerel fiyat indirimlerini takip edin.
+- **Lojistik** — Kendi filonuzla taşıma ve taşeron hizmeti arasında seçim yapın. Uluslararası sevkiyatları kara yolu, demir yolu ve vapur aktarmalarıyla birlikte haritada izleyin.
+- **Finans** — Gün sonu raporunda nakit akışını, en kârlı rotayı ve rakipler arasındaki sıranızı inceleyin. İşletmeniz büyürken net nakdi ve şirket değerini ayrı ayrı takip edin.
+
+**Arayüz dili** · Türkçe. [Oyunu](https://damar-fatsa.refreshingcape9.chatgpt.site/?v=33.2) kurulum yapmadan tarayıcıda açabilirsiniz.
+
+## Quick reference · Hızlı başvuru
+
+| Key / Tuş | English | Türkçe |
+| :---: | --- | --- |
+| <kbd>Ü</kbd> | Open production | Üretimi aç |
+| <kbd>S</kbd> | Open shipping | Sevkiyatı aç |
+| <kbd>Enter</kbd> | Preview the daily report | Gün sonu raporunu görüntüle |
+
+**Saved games** · Progress is stored in your browser. The live and local versions use separate saves. Copy your code from **Kayıt kodu** before clearing browser data or switching devices.
+
+**Oyun kayıtları** · İlerlemeniz tarayıcıda saklanır. Canlı site ve yerel sürüm ayrı kayıtlar kullanır. Tarayıcı verilerini temizlemeden veya cihaz değiştirmeden önce **Kayıt kodu** menüsünden kodunuzu kopyalayın.
+
+<a id="development"></a>
+
+## Developer guide · Geliştirici rehberi
+
+### Local setup · Yerel kurulum
+
+Git and Python 3 are sufficient to serve the game locally. No build step is required.  
+Oyunu yerel olarak çalıştırmak için Git ve Python 3 yeterlidir. Derleme gerekmez.
 
 ```sh
 git clone https://github.com/gorkemberke/DAMAR.git
@@ -63,14 +86,25 @@ cd DAMAR
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-İlerlemen tarayıcıda saklanır. Canlı site ve yerel oyun ayrı kayıtlar kullanır. **Kayıt kodu** menüsünden yedek alabilir ve başka bir cihazda kaldığın yerden devam edebilirsin.
+[Open local game · Yerel oyunu aç](http://127.0.0.1:8000/)
 
-**Kısayollar** · Ü üretimi açar · S sevkiyatı açar · Enter gün sonu raporunu gösterir.
+### Economy testing · Ekonomi testi
 
-### Ekonomi simülasyonu
+[**denge.py**](denge.py) · Python 3 + Node.js 18+
 
-Python 3 ve Node.js 18+ kuruluysa `python3 denge.py --gun 60 --paket 4500` komutuyla 12 stratejiyi en fazla 60 oyun günü boyunca karşılaştırabilirsin. Son parametre, simülasyondaki premium ambalaj maliyetini belirler. Her gün 81 il arasından o an en yüksek marjı sunan seçeneği dener. 500 bin ₺ net nakde ve 1 milyon ₺ şirket değerine ulaşılan günleri ayrı ayrı gösterir. Günlük en yüksek marj, uzun vadede en iyi sonucu garanti etmez.
+```sh
+python3 denge.py --gun 60 --paket 4500
+```
 
----
+The script runs the game’s JavaScript engine under Node.js. It compares **12 strategies** by varying the plant level cap, premium packaging and investment decisions. This example runs for up to 60 game days with a premium packaging cost of ₺4,500. It reports when net cash reaches ₺500,000 and company value reaches ₺1 million. Each shipment targets the best immediate domestic margin, so the results are a benchmark for balance changes, not a forecast of optimal play.
 
-**Technology / Teknoloji** · HTML, CSS, JavaScript, [Three.js](dist/three-LICENSE.txt), [Natural Earth / world-atlas](dist/atlas25.js) · Python + Node.js
+Betik, oyunun JavaScript motorunu Node.js üzerinde çalıştırır. Tesisin ulaşabileceği en yüksek seviyeyi, premium ambalaj kullanımını ve yatırım kararlarını değiştirerek **12 stratejiyi** karşılaştırır. Örnek komut, 4.500 ₺ premium ambalaj maliyetiyle en fazla 60 oyun gününü simüle eder. Net nakdin 500 bin ₺’ye ve şirket değerinin 1 milyon ₺’ye ulaştığı günleri ayrı ayrı raporlar. Her sevkiyatta o an en yüksek marjı sunan yurt içi pazar seçilir. Bu yöntem, denge değişikliklerini karşılaştırmaya yarar ve uzun vadede en iyi sonucu garanti etmez.
+
+### Source & credits · Kaynaklar
+
+| File / Dosya | Purpose / İşlev |
+| --- | --- |
+| [dist/index.html](dist/index.html) | Game logic, interface and styles · Oyun mantığı, arayüz ve stiller |
+| [dist/three.min.js](dist/three.min.js) | 3D rendering · 3B görselleştirme · [Three.js license / lisansı](dist/three-LICENSE.txt) |
+| [dist/atlas25.js](dist/atlas25.js) | World map data · Dünya haritası verileri · Natural Earth / world-atlas |
+| [denge.py](denge.py) | Economy simulation · Ekonomi simülasyonu |
